@@ -15,3 +15,8 @@ Model account behavior (active, frozen, inactive) using the State Pattern.
 Dynamically add extra banking services (interest, insurance, overdraft protection) using the Decorator Pattern.
 
 Promote a clean, reusable, and scalable architecture for enterprise-level applications.
+
+👨‍💻 Author
+
+Developed by Zeineb Ben Naceur
+as part of an academic project on applying design patterns in banking systems.
