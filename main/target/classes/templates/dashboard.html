@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tableau de Bord - Système Bancaire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #003366;
+            --accent-color: #ffc107;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .dashboard-header {
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .card-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2.5rem;
+            opacity: 0.2;
+            color: var(--primary-color);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .card-primary .card-value {
+            color: var(--primary-color);
+        }
+
+        .card-success .card-value {
+            color: #28a745;
+        }
+
+        .card-warning .card-value {
+            color: #fd7e14;
+        }
+
+        .card-info .card-value {
+            color: #17a2b8;
+        }
+
+        .btn-manage {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 8px 16px;
+            transition: all 0.3s;
+        }
+
+        .btn-manage:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-actions {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-align: center;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background-color: rgba(0, 86, 179, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .action-icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .recent-activity {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/dashboard">
+            <i class="fas fa-university me-2"></i>Banque
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/clients">
+                        <i class="fas fa-users me-1"></i> Clients
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/accounts">
+                        <i class="fas fa-wallet me-1"></i> Comptes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/operations">
+                        <i class="fas fa-exchange-alt me-1"></i> Opérations
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/cards">
+                        <i class="fas fa-credit-card me-1"></i> Cartes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/loans">
+                        <i class="fas fa-hand-holding-usd me-1"></i> Crédits
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item user-profile">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-avatar">
+                    <span class="text-white">Admin</span>
+                </li>
+                <li class="nav-item ms-3">
+                    <form th:action="@{/logout}" method="post">
+                        <button class="btn btn-outline-light btn-sm" type="submit">
+                            <i class="fas fa-sign-out-alt me-1"></i> Déconnexion
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+    <div class="dashboard-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="display-5 fw-bold mb-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Tableau de Bord
+                </h1>
+                <p class="text-muted mb-0">Aperçu des activités bancaires</p>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-primary">
+                    <i class="fas fa-calendar-alt me-1"></i>
+                    <span th:text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-lg-3 fade-in" style="animation-delay: 0.1s">
+            <div class="card card-primary">
+                <div class="card-body">
+                    <i class="fas fa-users card-icon"></i>
+                    <h5 class="card-title">Clients</h5>
+                    <p class="card-value" th:text="${clientCount ?: 0}">0</p>
+                    <a href="/clients" class="btn btn-outline-primary btn-manage">
+                        <i class="fas fa-chart-line me-1"></i> Voir détails
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 fade-in" style="animation-delay: 0.2s">
+            <div class="card card-success">
+                <div class="card-body">
+                    <i class="fas fa-wallet card-icon"></i>
+                    <h5 class="card-title">Comptes Actifs</h5>
+                    <p class="card-value" th:text="${accountCount ?: 0}">0</p>
+                    <a href="/accounts" class="btn btn-outline-success btn-manage">
+                        <i class="fas fa-chart-line me-1"></i> Voir détails
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 fade-in" style="animation-delay: 0.3s">
+            <div class="card card-warning">
+                <div class="card-body">
+                    <i class="fas fa-hand-holding-usd card-icon"></i>
+                    <h5 class="card-title">Crédits en Attente</h5>
+                    <p class="card-value" th:text="${pendingLoansCount ?: 0}">0</p>
+                    <a href="/loans" class="btn btn-outline-warning btn-manage">
+                        <i class="fas fa-chart-line me-1"></i> Voir détails
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 fade-in" style="animation-delay: 0.4s">
+            <div class="card card-info">
+                <div class="card-body">
+                    <i class="fas fa-credit-card card-icon"></i>
+                    <h5 class="card-title">Cartes Actives</h5>
+                    <p class="card-value" th:text="${activeCardsCount ?: 0}">0</p>
+                    <a href="/cards" class="btn btn-outline-info btn-manage">
+                        <i class="fas fa-chart-line me-1"></i> Voir détails
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="quick-actions fade-in" style="animation-delay: 0.5s">
+                <h5 class="fw-bold mb-4"><i class="fas fa-bolt me-2"></i>Actions Rapides</h5>
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <a href="/accounts/new" class="action-btn">
+                            <div class="action-icon bg-primary bg-opacity-10 rounded-circle p-3 text-primary">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <span>Nouveau Compte</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="/clients/new" class="action-btn">
+                            <div class="action-icon bg-success bg-opacity-10 rounded-circle p-3 text-success">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <span>Nouveau Client</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="/operations" class="action-btn">
+                            <div class="action-icon bg-warning bg-opacity-10 rounded-circle p-3 text-warning">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <span>Nouvelle Opération</span>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="/loans/apply" class="action-btn">
+                            <div class="action-icon bg-info bg-opacity-10 rounded-circle p-3 text-info">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <span>Nouveau Crédit</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity fade-in" style="animation-delay: 0.6s">
+                <h5 class="fw-bold mb-4"><i class="fas fa-history me-2"></i>Activité Récente</h5>
+                <div class="activity-item">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="fas fa-circle text-success me-2" style="font-size: 0.5rem"></i> Nouveau compte créé</span>
+                        <small class="text-muted">Il y a 5 min</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="fas fa-circle text-primary me-2" style="font-size: 0.5rem"></i> Client ajouté</span>
+                        <small class="text-muted">Il y a 15 min</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="fas fa-circle text-warning me-2" style="font-size: 0.5rem"></i> Demande de crédit</span>
+                        <small class="text-muted">Il y a 1 heure</small>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="fas fa-circle text-danger me-2" style="font-size: 0.5rem"></i> Carte désactivée</span>
+                        <small class="text-muted">Il y a 2 heures</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card fade-in" style="animation-delay: 0.7s">
+<!--                <div class="card-body">-->
+<!--                    <h5 class="fw-bold mb-4"><i class="fas fa-chart-pie me-2"></i>Statistiques</h5>-->
+<!--                    <canvas id="statsChart" height="250"></canvas>-->
+<!--                </div>-->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Chart.js configuration
+        const ctx = document.getElementById('statsChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Comptes Courants', 'Comptes Épargne', 'Crédits', 'Cartes'],
+                datasets: [{
+                    data: [45, 30, 15, 10],
+                    backgroundColor: [
+                        '#0056b3',
+                        '#28a745',
+                        '#fd7e14',
+                        '#17a2b8'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    });
+</script>
+</body>
+</html>

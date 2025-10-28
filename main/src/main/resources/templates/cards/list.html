@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Card Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="dashboard-btn-container">
+    <a href="/dashboard" class="dashboard-btn">
+        <span class="btn-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 13H11V3H3V13ZM3 21H11V15H3V21ZM13 21H21V11H13V21ZM13 3V9H21V3H13Z" fill="currentColor"/>
+            </svg>
+        </span>
+        <span class="btn-text">Tableau de Bord</span>
+        <span class="btn-hover-effect"></span>
+    </a>
+</div>
+
+<style>
+    .dashboard-btn-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 2rem;
+    }
+
+    .dashboard-btn {
+        display: inline-flex;
+        align-items: center;
+        position: relative;
+        padding: 0.85rem 2rem;
+        background-color: #0a2540;
+        color: white;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+        box-shadow: 0 4px 15px rgba(10, 37, 64, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dashboard-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(10, 37, 64, 0.3);
+        background-color: #0d2e4d;
+    }
+
+    .btn-icon {
+        display: inline-flex;
+        margin-right: 0.75rem;
+        transition: transform 0.3s ease;
+    }
+
+    .dashboard-btn:hover .btn-icon {
+        transform: scale(1.1);
+    }
+
+    .btn-text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .btn-hover-effect {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .dashboard-btn:hover .btn-hover-effect {
+        opacity: 1;
+    }
+
+    /* Animation au chargement */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .dashboard-btn-container {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+</style>
+<div class="container mt-4">
+    <h2>Card Management</h2>
+    <a href="/cards/new" class="btn btn-primary mb-3">
+        <i class="fas fa-plus"></i> Add New Card
+    </a>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Card Number</th>
+            <th>Client</th>
+            <th>Type</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="card : ${cards}">
+            <td th:text="${card.cardNumber}"></td>
+            <td th:text="${card.client.firstName + ' ' + card.client.lastName}"></td>
+            <td th:text="${card.cardType}"></td>
+            <td th:text="${#temporals.format(card.expiryDate, 'MM/yyyy')}"></td>
+            <td>
+                <span th:if="${card.active}" class="badge bg-success">Active</span>
+                <span th:unless="${card.active}" class="badge bg-danger">Inactive</span>
+            </td>
+            <td>
+                <a th:href="@{/cards/{id}/edit(id=${card.id})}"
+                   class="btn btn-sm btn-warning">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <form th:action="@{/cards/{id}/delete(id=${card.id})}"
+                      method="post"
+                      style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </form>
+                <form th:if="${card.active}"
+                      th:action="@{/cards/{cardNumber}/deactivate(cardNumber=${card.cardNumber})}"
+                      method="post"
+                      style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-secondary">
+                        <i class="fas fa-ban"></i> Deactivate
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
